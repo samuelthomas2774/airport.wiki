@@ -23,8 +23,8 @@ python -m acp -t {ipv4-address} -p {password} --getprop {property}
 
 ```
 
-`{ipv4-address}` should be the IPv4 address of the AirPort device.
-`{password}` should be the admin password of the AirPort device.
+`{ipv4-address}` should be the IPv4 address of the AirPort device.  
+`{password}` should be the admin password of the AirPort device.  
 `{property}` should be the 4 character code to specify which property you want to get.
 
 Example:
@@ -42,9 +42,9 @@ python -m acp -t {ipv4-address} -p {password} --setprop {property} {value}
 
 ```
 
-`{ipv4-address}` should be the IPv4 address of the AirPort device.
-`{password}` should be the admin password of the AirPort device.
-`{property}` should be the 4 character code to specify which property you want to set.
+`{ipv4-address}` should be the IPv4 address of the AirPort device.  
+`{password}` should be the admin password of the AirPort device.  
+`{property}` should be the 4 character code to specify which property you want to set.  
 `{value}` should be the new value of the property.
 
 Example:
@@ -61,7 +61,7 @@ python -m acp -t {ipv4-address} -p {password} --reboot
 
 ```
 
-`{ipv4-address}` should be the IPv4 address of the AirPort device.
+`{ipv4-address}` should be the IPv4 address of the AirPort device.  
 `{password}` should be the admin password of the AirPort device.
 
 Example:
