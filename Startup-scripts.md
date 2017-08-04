@@ -12,7 +12,7 @@ lrwxr-xr-x   1 root  wheel     28 Aug 30  2016 rc.shutdown.local -> /mnt/Flash/r
 
 ## Setup startup scripts
 
-**Please read this!** Before doing this, explore your AirPort device at the terminal first. If you don't know exactly what you're doing, don't do this! The reason I'm saying that is because I don't know if there is any way to get stuff back off `/mnt/Flash` without accessing the terminal - and you can quite easily just stop `sshd` or something. *The reset button may work, but I haven't tried it.* (Also if a script shuts your AirPort device down, you may not even have a change to press the reset button anyway.)
+**Please read this!** Before doing this, explore your AirPort device at the terminal first. If you don't know exactly what you're doing, don't do this! The reason I'm saying that is because I don't know if there is any way to get stuff back off `/mnt/Flash` without accessing the terminal - and you can quite easily just stop `sshd` or something. *The reset button may work, but I haven't tried it.* (Also if a script shuts your AirPort device down, you may not even have a chance to press the reset button anyway.)
 
 Also, this will create a potential security risk. It means your AirPort base station will automatically run whatever is on your USB drive. **There is currently no validation of the source of any script.** *Remember Autoplay?*
 
