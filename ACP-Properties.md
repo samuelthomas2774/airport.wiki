@@ -12,24 +12,36 @@ syNm | Base Station Name          | String                     |
 syPW | Base Station Password      | String                     | The password is stored in plain text. No encryption / hashing.
 syCt | Contact                    | String                     | Used in older versions of AirPort Utility.
 syLo | Location                   | String                     | Used in older versions of AirPort Utility.
-syDs | Description                | String                     | On my AirPort Extreme (802.11ac, version 7.7.8) this is set to `Apple Base Station V7.7.8`.
 syVs | Version                    | String \*.\*.\*            |
 SUEn | Check for firmware updates | Boolean                    | `true` to automatically check for update.
 SUFq | Update frequency           | Number                     | 3600 - Hourly, 86400 Daily, 604800 - Weekly, 2678400 - Monthly
-syRe | Country                    | Number 0-54                |
-sySt | Status                     | Object                     | An object containing an array with the key `problems`, containing objects containing the key `code` and a 4-character code identifying the problem.
-time | Base Station Time          | Hexadecimal                |
-timz | Time Zone                  | Object                     | An object containing three elements - `zoneFile`, data, `zoneName`, a string containing the name of the timezone (e.g. Europe/London) and `zoneVersion`, a string containing the time the timezone information was last updated in the format `YYYYx` (e.g. `2017b`).
-syAP | Product Name               | Hexadecimal                | 0 - AirPort, 1 - AirPort, 3 - AirPort Extreme with 802.11g, 102 - AirPort Express, 104 - AirPort Extreme with 802.11n (Fast Ethernet), 105 - AirPort Extreme with 802.11n (Gigabit Ethernet)
+sySt | Status                     | Object                     | An object containing an array with the key `problems`, containing objects containing a string with the key `code`, containing a 4-character code identifying the problem.
 sySN | Serial Number              | String                     |
-ntSV | Network Time Server        | String                     |
 isAC | Power                      | Number                     | 0 - Ethernet (802.3af), 1 - External AC Adapter
 leAc | Status Light               | Number                     | 1 - Always On (default), 2 - Flash On Activity
-bsSP | Product Name               | Number                     | 0 - AirPort Base Station, 3 - AirPort Extreme, 102 - AirPort Express
-bsNP | Network Time Server        | String                     | 1 - time.apple.com, 2 - time.euro.apple.com, 3 - time.asia.apple.com
 bsWC | Allow configuration over WAN| Boolean                   |
-bsTZ | Time Zone                  |                            |
 bsSS | Base Station Status        |                            |
+
+Product information
+---
+
+Code | Name                       | Value                      | Notes
+-----|----------------------------|----------------------------|--------
+syDs | Description                | String                     | On my AirPort Extreme (802.11ac, version 7.7.8) this is set to `Apple Base Station V7.7.8`.
+syRe | Country                    | Number 0-54                |
+syAP | Product Name               | Hexadecimal                | 0 - AirPort, 1 - AirPort, 3 - AirPort Extreme with 802.11g, 102 - AirPort Express, 104 - AirPort Extreme with 802.11n (Fast Ethernet), 105 - AirPort Extreme with 802.11n (Gigabit Ethernet)
+bsSP | Product Name               | Number                     | 0 - AirPort Base Station, 3 - AirPort Extreme, 102 - AirPort Express
+
+Time
+---
+
+Code | Name                       | Value                      | Notes
+-----|----------------------------|----------------------------|--------
+time | Base Station Time          | Hexadecimal                |
+timz | Time Zone                  | Object                     | An object containing three elements - `zoneFile`, data, `zoneName`, a string containing the name of the timezone (e.g. Europe/London) and `zoneVersion`, a string containing the time the timezone information was last updated in the format `YYYYx` (e.g. `2017b`).
+ntSV | Network Time Server        | String                     |
+bsNP | Network Time Server        | String                     | 1 - time.apple.com, 2 - time.euro.apple.com, 3 - time.asia.apple.com
+bsTZ | Time Zone                  |                            |
 
 Bonjour
 ---
@@ -94,6 +106,8 @@ bsSW | Allow SNMP over WAN        |                            |
 
 Wi-Fi
 ---
+
+Most Wi-Fi-related properties are in an object with the code `WiFi`.
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
