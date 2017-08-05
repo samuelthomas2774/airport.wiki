@@ -1,4 +1,4 @@
-AirPyrt is a tool written in Python for controlling AirPort devices.
+AirPyrt is a tool written in Python for controlling AirPort devices, including querying / updating [ACP properties](ACP-Properties).
 
 GitHub: https://github.com/x56/airpyrt-tools
 
@@ -25,7 +25,7 @@ python -m acp -t {ipv4-address} -p {password} --getprop {property}
 
 `{ipv4-address}` should be the IPv4 address of the AirPort device.  
 `{password}` should be the admin password of the AirPort device.  
-`{property}` should be the 4 character code to specify which property you want to get.
+`{property}` should be the 4 character code to specify which property you want to get. See [ACP Properties](ACP-Properties) for more information.
 
 Example:
 
@@ -44,7 +44,7 @@ python -m acp -t {ipv4-address} -p {password} --setprop {property} {value}
 
 `{ipv4-address}` should be the IPv4 address of the AirPort device.  
 `{password}` should be the admin password of the AirPort device.  
-`{property}` should be the 4 character code to specify which property you want to set.  
+`{property}` should be the 4 character code to specify which property you want to set. See [ACP Properties](ACP-Properties) for more information.  
 `{value}` should be the new value of the property.
 
 Example:
