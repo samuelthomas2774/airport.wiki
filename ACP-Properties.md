@@ -15,7 +15,7 @@ syLo | Location                   | String                     | Used in older v
 syVs | Version                    | String \*.\*.\*            |
 SUEn | Check for firmware updates | Boolean                    | `true` to automatically check for update.
 SUFq | Update frequency           | Number                     | 3600 - Hourly, 86400 Daily, 604800 - Weekly, 2678400 - Monthly
-sySt | Status                     | Object                     | An object containing an array with the key `problems`, containing objects containing a string with the key `code`, containing a 4-character code identifying the problem.
+sySt | Status                     | Object                     | An object containing an array with the key `problems`, containing objects containing a string with the key `code`, containing a 4-character code identifying the problem. See [AirPort status codes](AirPort-status-codes).
 sySN | Serial Number              | String                     |
 isAC | Power                      | Number                     | 0 - Ethernet (802.3af), 1 - External AC Adapter
 leAc | Status Light               | Number                     | 1 - Always On (default), 2 - Flash On Activity
