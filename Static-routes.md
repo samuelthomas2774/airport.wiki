@@ -12,10 +12,29 @@ Execute that (with your own IP addresses) on your AirPort base station, and ever
 
 To do that, instead of running it manually over SSH, you can add it to `/AirPort-startup.sh` on the USB drive connected to your AirPort base station and it will be run every time the device starts up (and the USB drive is connected). [You will have to have setup your device to do this first though.](Startup-scripts)
 
+However, `/etc/rc.local` is called *before* the network is completely up. So we need to wait a second first. Using `ifwatchd` we can have a script run when the network interface becomes active. In [startup-scripts][] there is a file called [AirPort-run-on-ifup.sh][], which will run `ifwatchd` and call a script once and filter IPv4 / IPv6 addresses.
+
+For example, with this repository in `/airport` on your USB drive:
+
+[startup-scripts]: https://github.com/samuelthomas2774/airport/tree/master/startup-scripts
+[AirPort-run-on-ifup.sh]: https://github.com/samuelthomas2774/airport/blob/master/startup-scripts/AirPort-run-on-ifup.sh
+
 ```sh
-echo "route add -inet6 2001:db8:0:1::/64 2001:db8:0:1::" >> /Volumes/dk0/AirPort-startup.sh
+cp /Volumes/dk0/AirPort-routes-inet6.sh /AirPort-routes-inet6.sh
+/Volumes/dk0/airport/startup-scripts/AirPort-run-on-ifup.sh bridge0 /AirPort-routes-inet6.sh inet6
+
+# Assuming the following exists in /Volumes/dk0/AirPort-routes-inet6.sh:
+#!/bin/sh
+route add -inet6 2001:db8:0:1::/64 2001:db8:0:1::
 ```
 
-If there's nothing already in `/AirPort-startup.sh`, that will create it and setup the route. If it already exists, check if there's a new line at the end first (and that nothing stops the script before). As said in [Startup scripts](Startup-scripts), you may prefer to have that script run another script in a directory you can access over SMB/AFP. In that case, add that line to whichever file `/AirPort-startup.sh` runs.
+`bridge0` is the interface we're waiting for, `/AirPort-routes-inet6.sh` is the script to run when the interface is up and `inet6` means we're waiting for specifically an IPv6 address (because we're setting up an IPv6 route). You could replace `inet6` with `inet4` if you're setting up an IPv4 route.
 
-Just adding the command to `/AirPort-startup.sh` won't make the route active immediately. Run it yourself first, then `/AirPort-startup.sh` will automatically add it when your AirPort base station restarts.
+Now we can add that to `/AirPort-startup.sh`:
+
+```sh
+echo "cp /Volumes/dk0/AirPort-routes-inet6.sh /AirPort-routes-inet6.sh" >> /Volumes/dk0/AirPort-startup.sh
+echo "/Volumes/dk0/airport/startup-scripts/AirPort-run-on-ifup.sh bridge0 /AirPort-routes-inet6.sh inet6" >> /Volumes/dk0/AirPort-startup.sh
+```
+
+If there's nothing already in `/AirPort-startup.sh`, that will create it. If it already exists, check if there's a new line at the end first (and that nothing stops the script before). As said in [Startup scripts](Startup-scripts), you may prefer to have that script run another script in a directory you can access over SMB/AFP. In that case, add that line to whichever file `/AirPort-startup.sh` runs.
