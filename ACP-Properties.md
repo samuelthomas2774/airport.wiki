@@ -1,4 +1,7 @@
-### General
+You can use [acp](acp-command) or [AirPyrt](AirPyrt) to query / update ACP properties.
+
+General
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -10,7 +13,7 @@ syPW | Base Station Password      | String                     | The password is
 syCt | Contact                    | String                     | Used in older versions of AirPort Utility.
 syLo | Location                   | String                     | Used in older versions of AirPort Utility.
 syDs | Description                | String                     | On my AirPort Extreme (802.11ac, version 7.7.8) this is set to `Apple Base Station V7.7.8`.
-syVs | Version                    | String *.*.*               |
+syVs | Version                    | String \*.\*.\*            |
 SUEn | Check for firmware updates | Boolean                    | `true` to automatically check for update.
 SUFq | Update frequency           | Number                     | 3600 - Hourly, 86400 Daily, 604800 - Weekly, 2678400 - Monthly
 syRe | Country                    | Number 0-54                |
@@ -28,7 +31,8 @@ bsWC | Allow configuration over WAN| Boolean                   |
 bsTZ | Time Zone                  |                            |
 bsSS | Base Station Status        |                            |
 
-### Bonjour
+Bonjour
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -38,7 +42,8 @@ wbHU | Wide-area Bonjour TSIG Key | String                     | Name of the TSI
 wbHP | Wide-area Bonjour TSIG Pass| String                     | `hmac-md5` TSIG key data for updating the wide-area Bonjour hostname.
 wbAC | Wide-area Bonjour DNS-SD   | Boolean                    |
 
-### File Sharing
+File Sharing
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -50,7 +55,8 @@ bsWF | Advertise disks using wide-area Bonjour| Boolean        |
 bsGA | Guest Access               | Number                     | 0 - Not allowed, 1 - Read only, 2 - Read and write
 bsFM | Secure Shared Disks        | Number                     | 0 - With accounts, 1 - With a disk password, 2 - With base station password
 
-### Printer Sharing
+Printer Sharing
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -59,7 +65,8 @@ prnR | USB Printers               |                            |
 bsRP | Share printers over WAN    | Boolean                    |
 bsWP | Advertise printers using wide-area Bonjour| Boolean     |
 
-### AirPlay
+AirPlay
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -68,14 +75,16 @@ auNP | AirPlay Password           | String                     |
 aWan | Allow AirPlay over Ethernet| Boolean                    |
 auRR | Enable AirPlay             | Boolean                    |
 
-### Logging
+Logging
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
 slCl | Syslog Destination         | String                     |
 slvl | Level                      | Hexadecimal                | 0 - Emergency, 1 - Alert, 2 - Critical, 3 - Error, 4 - Warning, 5 - Notice (default), 6 - Informational, 7 - Debug
 
-### Simple Network Management Protocol
+Simple Network Management Protocol
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -83,7 +92,8 @@ snCS | SNMP Community String      |                            |
 bsSN | Enable SNMP                |                            |
 bsSW | Allow SNMP over WAN        |                            |
 
-### Wi-Fi
+Wi-Fi
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -117,13 +127,15 @@ bsNM | Wireless Mode              | Number                     | 0 - Create a wi
 bsAT | MAC Address Access Control | Number                     | 0 - Not Enabled, 1 - Local, 2 - RADIUS, 3 - Timed Access
 bsDA | Allow wireless clients     | Boolean                    |
 
-### Ethernet
+Ethernet
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
 waSD | Ethernet WAN Port          | Number                     | 0 - Automatic (default), 2 - 10 Mbps/Half Duplex, 3 - 10 Mbps/Full Duplex, 5 - 100 Mbps/Half Duplex, 6 - 100 Mbps/Full Duplex, 8 - 1000 Mbps/Half Duplex, 9 - 000 Mbps/Full Duplex, 15 - Ethernet Disabled
 
-### Wide Area Network
+Wide Area Network
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -147,7 +159,8 @@ bsCC | Country Code               |                            |
 bsPC | Connection                 | Number                     | 0 - Always On, 1 - Automatic, 2 - Manual
 bsRM | Connection Sharing         | Number                     | 0 - Share a public IP address, 1 - Distribute a range of IP addresses, 2 - Using NAT Only, 3 - Off (Bridge Mode)
 
-### Local Network
+Local Network
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -169,7 +182,8 @@ pmTa | IPv4 Port Mappings         |                            |
 SMBw | Workgroup                  | String                     |
 SMBs | WINS Server                | String [IP]                |
 
-### IPv6
+IPv6
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -187,7 +201,8 @@ Code | Name                       | Value                      | Notes
 6sec | Allow IPSec authentication | Boolean                    | `true` to allow incoming IPSec authentication though the IPv6 firewall.
 6fwl | IPv6 Firewall              | Object                     | Object containing IPv6 firewall rules.
 
-### PPPoE
+PPPoE
+---
 
 Code | Name                       | Value                      | Notes
 -----|----------------------------|----------------------------|--------
@@ -198,4 +213,27 @@ peSC | Always stay connected      | Boolean                    |
 peAC | Automatically connect      | Boolean                    |
 peID | Disconnect if Idle         | Number                     | 30 - 30 seconds, 60 - 1 minute, 120 - 2 minutes, 300 - 5 minutes, 600 - 10 minutes, 900 - 5 minutes, 1200 - 20 minutes, 1800 - 30 minutes, 0 - Never
 
+Modem
+---
 
+Code | Name                       | Value                      | Notes
+-----|----------------------------|----------------------------|--------
+moPN | Phone Number               |                            |
+moAP | Secondary Phone Number     |                            |
+moUN | Account Name               |                            |
+moPW | Password                   |                            |
+moID | Disconnect if Idle         |                            | 30 - 30 seconds, 60 - 1 minute, 120 - 2 minutes, 300 - 5 minutes, 600 - 10 minutes, 900 - 15 minutes, 1200 - 20 minutes, 1800 - 30 minutes, 0 - Never
+moDT | Ignore Dial Tone           |                            |
+moAD | Automatically Dial         | Boolean                    |
+moMP | Protocol                   |                            | 1 - v.90, 2 - v.34
+
+...
+---
+
+Code | Name                       | Value                      | Notes
+-----|----------------------------|----------------------------|--------
+pdUN | Account Name               |                            |
+pdPW | Password                   |                            |
+pdAR | Answer on ring             |                            |
+pdID | Idle Disconnect After      |                            | 30 - 30 seconds, 60 - 1 minute, 120 - 2 minutes, 300 - 5 minutes, 600 - 10 minutes, 900 - 15 minutes, 1200 - 20 minutes, 1800 - 30 minutes, 0 - Never
+pdMC | Maximum Connect Time       |                            | 900 - 15 minutes, 1800 - 30 minutes, 3600 - 1 hour, 7200 - 2 hours, 14400 - 4 hours, 28800 - 8 hours, 0 - Never Disconnect
