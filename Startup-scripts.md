@@ -14,9 +14,11 @@ lrwxr-xr-x   1 root  wheel     28 Aug 30  2016 rc.shutdown.local -> /mnt/Flash/r
 
 **Please read this!** Before doing this, explore your AirPort device at the terminal first. If you don't know exactly what you're doing, don't do this! The reason I'm saying that is because I don't know if there is any way to get stuff back off `/mnt/Flash` without accessing the terminal - and you can quite easily just stop `sshd` or something. *The reset button may work, but I haven't tried it.* (Also if a script shuts your AirPort device down, you may not even have a chance to press the reset button anyway.)
 
-Also, this will create a potential security risk. It means your AirPort base station will automatically run whatever is on your USB drive. **There is currently no validation of the source of any script.** *Remember Autoplay?*
+~~Also, this will create a potential security risk. It means your AirPort base station will automatically run whatever is on your USB drive. **There is currently no validation of the source of any script.** *Remember Autoplay?*~~
 
-You must have a USB drive containing [this file][AirPort-rc.local.sh] connected to your AirPort device for this.
+As of https://github.com/samuelthomas2774/airport/commit/490c08bba443fd0a5458055777fdf639dcc93483 there is security against anyone connecting a USB drive and having scripts run on your AirPort device at startup.
+
+You must have a USB drive containing [this repository][samuelthomas2774/airport] connected to your AirPort device for this.
 
 1. Connect to the AirPort device using [SSH](SSH)
 2. Check if this will work  
@@ -33,23 +35,26 @@ You must have a USB drive containing [this file][AirPort-rc.local.sh] connected 
     ```sh
     mount /dev/dk0 /Volumes/dk0 # ... or connect over SMB
     ```
-4. Copy [AirPort-rc.local.sh][] to `/mnt/Flash/rc.local`  
+4. Copy [AirPort-run.sh][] as rc.local, [AirPort-rc.local.sh][] and [AirPort-run-on-ifup.sh][] to `/mnt/Flash`  
     This assumes that you've cloned the whole repository to `/airport` on the USB drive.
     ```
     cp /Volumes/dk0/airport/startup-scripts/AirPort-rc.local.sh /mnt/Flash/rc.local
     ```
 
+[samuelthomas2774/airport]: https://github.com/samuelthomas2774/airport
 [AirPort-rc.local.sh]: https://github.com/samuelthomas2774/airport/blob/master/startup-scripts/AirPort-rc.local.sh
+[AirPort-run.sh]: https://github.com/samuelthomas2774/airport/blob/master/startup-scripts/AirPort-run.sh
+[AirPort-run-on-ifup.sh]: https://github.com/samuelthomas2774/airport/blob/master/startup-scripts/AirPort-run-on-ifup.sh
 
 Now when your AirPort base station starts up it will mount `/dev/dk0` and try to run `/AirPort-startup.sh` at it's root. `/dev/dk0` will be unmounted after as otherwise it seems to break disk sharing, so copy any files to somewhere on the root partition first.
 
-The file you copied to `/mnt/Flash/rc.local` won't run without a USB drive (as all it does it try to run something from it), so provides a fallback if you break anything. Just remove the USB drive and restart your AirPort device and it will startup as normal.
+The file you copied to `/mnt/Flash/rc.local` won't run without a USB drive (as all it does is try to run something from it), so provides a fallback if you break anything. Just remove the USB drive and restart your AirPort device and it will startup as normal.
 
-If you want to be able to edit startup scripts remotely, just set `/AirPort-startup.sh` on your USB drive to run another script at `/Shared`, or preferably, your own directory in `/Users` (`/Users/{username}`). For example, with the disk mounted at `/Volumes/dk0` and the username `S.Elliott`:
+If you want to be able to edit startup scripts remotely, just set `/AirPort-startup.sh` on your USB drive to run another script at `/Shared`, or preferably, your own directory in `/Users` (`/Users/{username}`). For example, with the username `S.Elliott`:
 
 ```sh
 #!/bin/sh
-/Volumes/dk0/Users/S.Elliott/AirPort-startup.sh
+./Users/S.Elliott/AirPort-startup.sh
 
 ```
 
@@ -57,5 +62,5 @@ As that script is so short, you could easily add it over SSH, even with no text 
 
 ```sh
 echo "#!/bin/sh" > /Volumes/dk0/AirPort-startup.sh
-echo "/Volumes/dk0/Users/S.Elliott/AirPort-startup.sh" >> /Volumes/dk0/AirPort-startup.sh
+echo "./Users/S.Elliott/AirPort-startup.sh" >> /Volumes/dk0/AirPort-startup.sh
 ```
