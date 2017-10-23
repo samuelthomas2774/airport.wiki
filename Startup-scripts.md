@@ -8,7 +8,7 @@ lrwxr-xr-x   1 root  wheel     28 Aug 30  2016 rc.shutdown.local -> /mnt/Flash/r
 ...
 ```
 
-`/etc/rc.local` is run at boot, and is a symbolic link to `/mnt/Flash/rc.local`.  (`/etc/rc.shutdown.local` is run by the `shutdown` command - at system shutdown.) This means we can add a script there and is will run when the device boots - even with the rest of the system being wiped.
+`/etc/rc.local` is run at boot, and is a symbolic link to `/mnt/Flash/rc.local`.  (`/etc/rc.shutdown.local` is run by the `shutdown` command - at system shutdown.) This means we can add a script there and it will run when the device boots - even with the rest of the system being wiped.
 
 ## Setup startup scripts
 
@@ -39,12 +39,19 @@ You must have a USB drive containing [this repository][samuelthomas2774/airport]
     This assumes that you've cloned the whole repository to `/airport` on the USB drive.
     ```
     cp /Volumes/dk0/airport/startup-scripts/AirPort-rc.local.sh /mnt/Flash/rc.local
+    cp /Volumes/dk0/airport/startup-scripts/AirPort-rc.local.sh /mnt/Flash/rc.local
+    cp /Volumes/dk0/airport/startup-scripts/AirPort-rc.local.sh /mnt/Flash/rc.local
+    ```
+5. To set up security against someone connecting a USB drive to your AirPort base station, run [setup-security.sh][]:
+    ```
+    /Volumes/dk0/airport/startup-scripts/setup-security.sh
     ```
 
 [samuelthomas2774/airport]: https://github.com/samuelthomas2774/airport
 [AirPort-rc.local.sh]: https://github.com/samuelthomas2774/airport/blob/master/startup-scripts/AirPort-rc.local.sh
 [AirPort-run.sh]: https://github.com/samuelthomas2774/airport/blob/master/startup-scripts/AirPort-run.sh
 [AirPort-run-on-ifup.sh]: https://github.com/samuelthomas2774/airport/blob/master/startup-scripts/AirPort-run-on-ifup.sh
+[setup-security.sh]: https://github.com/samuelthomas2774/airport/blob/master/startup-scripts/setup-security.sh
 
 Now when your AirPort base station starts up it will mount `/dev/dk0` and try to run `/AirPort-startup.sh` at it's root. `/dev/dk0` will be unmounted after as otherwise it seems to break disk sharing, so copy any files to somewhere on the root partition first.
 
