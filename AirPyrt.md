@@ -8,6 +8,7 @@ To install AirPyrt, run:
 
 ```sh
 git clone https://github.com/x56/airpyrt-tools.git
+cd airpyrt-tools
 python setup.py install --user
 
 ```
