@@ -43,3 +43,18 @@ Example:
 ```sh
 acp setprop syNm AirPort\ Extreme --host airport-extreme.local --password password
 ```
+
+#### Restart
+
+```sh
+acp --host {hostname} --password {password} reboot
+```
+
+`{hostname}` should be the hostname or IP address of the AirPort device.  
+`{password}` should be the admin password of the AirPort device.  
+
+Example:
+
+```sh
+acp --host airport-extreme.local --password password reboot
+```
