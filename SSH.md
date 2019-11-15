@@ -5,7 +5,7 @@ You can enable SSH on AirPort devices by setting the `dbug` property to `0x3000`
 node-acp is preferred as it supports full session encryption and using a hostname or IPv6 address.
 
 ```sh
-acp setprop dbug 0x3000 --host {hostname} --password {password}
+acp --host {hostname} --password {password} setprop dbug 0x3000
 ```
 
 `{hostname}` should be the hostname or IP address of the AirPort device.  
@@ -14,10 +14,9 @@ acp setprop dbug 0x3000 --host {hostname} --password {password}
 Example:
 
 ```sh
-acp setprop dbug 0x3000 --host 10.0.1.1 --password password
+acp --host airport-extreme.local --password password setprop dbug 0x3000
+acp --host airport-extreme.local --password password reboot
 ```
-
-node-acp doesn't support sending a reboot command yet, so for now you'll have to use AirPort Utility to restart the device.
 
 ### With [AirPyrt](AirPyrt):
 
