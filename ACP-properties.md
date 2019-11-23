@@ -124,11 +124,15 @@ AirPlay
 Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `auNN` | AirPlay Speaker Name       | ?     | String        |
-`auNP` | AirPlay Password           | ?     | String        |
+`auNP` | AirPlay Password           | `str` | String        |
 `aWan` | Allow AirPlay over Ethernet| ?     | Boolean       |
 `auRR` | Enable AirPlay             | `u16` | Boolean       | `0` - Disabled,<br /> `1` - Enabled
-`auHK` | AirPlay 2 HomeKit pairing data|`bpl`| ?            |
+`auHK` | AirPlay 2 HomeKit pairing data|`bpl`| Boolean      |
 `auHE` | Paired with HomeKit        | `boo` | ?             | This seems to control whether AirPort Utility shows "This AirPort Express is set up as a HomeKit accessory. ..." but doesn't affect `airtunesd`.
+
+When setting up HomeKit pairing `auHE` will be set to `1` and the `HomeKit Accessories` and `HomeKit Enabled` properties of `auHK` will be set. `HomeKit Access Level` is only set when changed from the default. `auNP` is still used to set the AirPlay password when a HomeKit pairing isn't required.
+
+When removing from a home `auHE` will be set to `0` and all entries will removed from `HomeKit Accessories` and `HomeKit Enabled` will be set to `false` in `auHK`.
 
 Logging
 ---
