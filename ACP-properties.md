@@ -15,7 +15,7 @@ node-acp type | Description
 ~~`dec`~~| ~~Unsigned 8/16/32 bit integer - always writes as 32 bit~~
 `u32`   | Unsigned 32 bit integer
 `u64`   | Unsigned 64 bit integer (uses the JavaScript bigint type in node-acp)
-`hex`   | Hexidecimal
+`hex`   | Hexadecimal
 `bin`   | Binary (this is normally used by node-acp when the format of a property is unknown or node-acp shouldn't decode it itself)
 `cfb`   | CFL Binary Property List
 `log`   | Null-separated log data
