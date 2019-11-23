@@ -33,7 +33,7 @@ This is the type used in the backup XML property list created by AirPort Utility
 General
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `raMA` | Wi-Fi 5GHz MAC address     | `mac` | String [MAC address]|
 `laMA` | Ethernet MAC address       | `mac` | String [MAC address]|
@@ -57,7 +57,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 Product information
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `syDs` | Description                | `str` | String        | On my AirPort Extreme (802.11ac, version 7.7.8) this is set to `Apple Base Station V7.7.8`.
 `syRe` | Country                    | `u32` | Number 0-54   |
@@ -69,7 +69,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 Time
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `time` | Base Station Time          | `u32` | Hexadecimal   |
 `timz` | Time Zone                  | `cfl` | Dictionary    | An object containing three elements - `zoneFile`, data, `zoneName`, a string containing the name of the timezone (e.g. Europe/London) and `zoneVersion`, a string containing the time the timezone information was last updated in the format `YYYYr` (e.g. `2017b`).
@@ -82,7 +82,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 Bonjour
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `wbEn` | Use wide-area Bonjour      | `boo` | Boolean       | `true` to enable wide-area Bonjour (shown as Dynamic Global Hostname in AirPort Utility.
 `wbHN` | Wide-area Bonjour Hostname | `str` | String        |
@@ -93,7 +93,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 File Sharing
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `usrd` | File Sharing Users         | `cfl` | Dictionary    |
 `MaSt` | Disks                      | `cfl` | Dictionary    |
@@ -108,7 +108,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 Printer Sharing
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `prnI` | USB Printers               | `bin` |               | Unknown format - empty when no printer is connected
 `prnR` | USB Printers               | `bin` |               | Unknown format
@@ -120,7 +120,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 AirPlay
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `auNN` | AirPlay Speaker Name       | ?     | String        |
 `auNP` | AirPlay Password           | ?     | String        |
@@ -132,7 +132,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 Logging
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `slCl` | Syslog Destination         | -  \* | String        |
 `slvl` | Level                      | `u32` | Hexadecimal   | `0` - Emergency,<br /> `1` - Alert,<br /> `2` - Critical,<br /> `3` - Error,<br /> `4` - Warning,<br /> `5` - Notice (default),<br /> `6` - Informational,<br /> `7` - Debug
@@ -142,7 +142,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 Simple Network Management Protocol
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `snCS` | SNMP Community String      | -  \* |               |
 `bsSN` | Enable SNMP                | -  \* |               |
@@ -153,7 +153,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 Wi-Fi
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `WiFi` | Wi-Fi configuration        | `cfl` | Dictionary    | [Most Wi-Fi related settings are in this property.](#wi-fi-configuration)
 `acTa` | Access Control             | -  \* |               |
@@ -206,7 +206,7 @@ Ethernet
 Wide Area Network
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `waCV` | Configure IPv4             | ?     | Number        | `768` - Using DHCP,<br /> `1024` - Manually
 `waD1` | IPv4 DNS Server #1         | `ip4` | String [IPv4] |
@@ -233,7 +233,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 Local Network
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `raDS` | Enable DHCP server         | `boo` | Boolean       | `true` to enable DHCP server.
 `raNA` | Enable NAT                 | `boo` | Boolean       | `true` to enable Network Address Translation.
@@ -258,7 +258,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 IPv6
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `6cgf` | IPv6 Mode                  | `u32` | Number        | `0` - Link-local only,<br /> `1` - Node,<br /> `3` - Tunnel
 `6aut` | Configure IPv6             | `boo` | Boolean       | `true` if IPv6 is configured automatically.
@@ -277,7 +277,7 @@ Code   | Name                       | Type  | Backup Type   | Notes
 PPPoE
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `peSN` | Service Name               | ?     | String        |
 `peUN` | Username                   | `str` | String        |
@@ -307,7 +307,7 @@ Modem
 ...
 ---
 
-Code   | Name                       | Type  | Backup Type   | Notes
+Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
 `pdUN` | Account Name               | -  \* |               |
 `pdPW` | Password                   | -  \* |               |
