@@ -110,7 +110,8 @@ Printer Sharing
 
 Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
-`prnI` | USB Printers               | `bin` |               | Unknown format - empty when no printer is connected
+`prnI` | USB Printer Name           | `str` | String        |
+`prni` | USB Printers               | `cfb` | -             |
 `prnR` | USB Printers               | `bin` |               | Unknown format
 `bsRP` | Share printers over WAN    | -  \* | Boolean       |
 `bsWP` | Advertise printers using wide-area Bonjour|- \*|Boolean|
