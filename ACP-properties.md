@@ -265,7 +265,7 @@ IPv6
 
 Name   | Description                | Type  | Backup Type   | Notes
 -------|----------------------------|-------|---------------|--------
-`6cgf` | IPv6 Mode                  | `u32` | Number        | `0` - Link-local only,<br /> `1` - Node,<br /> `3` - Tunnel
+`6cfg` | IPv6 Mode                  | `u32` | Number        | `0` - Link-local only,<br /> `1` - Node,<br /> `3` - Tunnel
 `6aut` | Configure IPv6             | `boo` | Boolean       | `true` if IPv6 is configured automatically.
 `6Wad` | WAN IPv6 address           | `ip6` | String [IPv6] |
 `6Wfx` | WAN Prefix Length          | ?     | Number        |
