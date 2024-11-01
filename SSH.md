@@ -35,3 +35,21 @@ Example:
 python -m acp -t 10.0.1.1 -p password --setprop dbug 0x3000
 python -m acp -t 10.0.1.1 -p password --reboot
 ```
+
+## AirPort host key types
+
+Recent versions of OpenSSH don't allow `ssh-rsa`/`ssh-dss` keys by default, but as AirPort firmware includes a very old version of OpenSSH it doesn't support any other key algorithms, so connections may fail.
+
+To connect, specify the `HostKeyAlgorithms` option, either in the ssh command:
+
+```sh
+ssh -o HostKeyAlgorithms=+ssh-rsa root@airport-extreme.local
+```
+
+Or, in `~/.ssh/config` (this also configures ssh to use the user `root` by default instead of your local username):
+
+```
+Host airport-extreme.local
+    User root
+    HostKeyAlgorithms=+ssh-rsa
+```
